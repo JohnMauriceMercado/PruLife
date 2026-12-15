@@ -844,7 +844,7 @@ document.getElementById("saveContactBtn").addEventListener("click", async functi
 
   try {
     // Load profile picture
-    const response = await fetch("profile.jpg");
+    const response = await fetch("profile.png");
     if (!response.ok) throw new Error("Profile photo not found.");
 
     const blob = await response.blob();
