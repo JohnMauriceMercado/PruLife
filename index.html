@@ -311,7 +311,9 @@ footer{background:#080808;color:#aaa;padding:28px 0;font-size:12px}
   <div>
    <div class="eyebrow">Your Financial Planning Partner</div>
    <h1>Your Dreams Deserve <span>Protection.</span><br>Your Future Deserves a <span>Plan.</span></h1>
-   <div class="role">Financial Advisor | John Maurice Mercado</div>
+   <a href="#" class="btn" id="saveContactBtn">
+  <span>＋</span> SAVE MY CONTACT
+</a>
    <p>
     Helping individuals and families explore financial protection
     and planning solutions based on their goals, priorities, and
@@ -818,6 +820,42 @@ document.getElementById("inquiryForm").addEventListener("submit", function(e) {
 
   window.location.href =
     "mailto:" + advisorEmail + "?subject=" + subject + "&body=" + body;
+});
+
+  // SAVE CONTACT / DOWNLOAD VCARD
+document.getElementById("saveContactBtn").addEventListener("click", function(e) {
+  e.preventDefault();
+
+  const contact = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:Mercado;John Maurice;;;",
+    "FN:John Maurice Mercado",
+    "ORG:Infinity Ace Summit Life Insurance Agency",
+    "TITLE:Financial Advisor",
+    "TEL;TYPE=CELL:+639104136554",
+    "EMAIL:plukjohnmauricemercado@gmail.com",
+    "ADR;TYPE=HOME:;;Bangin;San Nicolas;Batangas;;Philippines",
+    "URL:https://johnmauricemercado.github.io/PruLife/",
+    "URL:https://www.tiktok.com/@its.mauricio15",
+    "NOTE:Financial Advisor | Infinity Ace Summit",
+    "END:VCARD"
+  ].join("\r\n");
+
+  const blob = new Blob([contact], {
+    type: "text/vcard;charset=utf-8"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "John-Maurice-Mercado.vcf";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
 });
 </script>
 
